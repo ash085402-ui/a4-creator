@@ -1,0 +1,8 @@
+{
+  "name": "a4-editor",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "\"D:\\xampp\\php\\php.exe\" -S localhost:8000 -t ."
+  }
+}
