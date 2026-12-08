@@ -229,7 +229,7 @@ button {
 
 .vardanants-column .photo-frame.article-photo {
     position: relative;
-    top: -6px;
+    top: 0px;
     margin-bottom: 14px;
     transform: none;
 }
