@@ -70,7 +70,7 @@ button { cursor: pointer; }
 /* ԱՋ ՍՅՈՒՆԱԿԻ ՆԿԱՐԸ */
 .right-photo {
     position: relative;
-    top: -2cqw;
+    top: 2cqw;
     height: 18cqw;
     margin: 0 0 0;
 }
