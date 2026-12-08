@@ -1,27 +1,3 @@
-<?php
-$uploadDirectory = __DIR__ . DIRECTORY_SEPARATOR . 'uploads';
-$galleryImages = [];
-
-if (is_dir($uploadDirectory)) {
-    foreach (glob($uploadDirectory . DIRECTORY_SEPARATOR . '*') ?: [] as $imagePath) {
-        if (is_file($imagePath) && @getimagesize($imagePath) !== false) {
-            $imageName = basename($imagePath);
-            $galleryImages[$imageName] = 'uploads/' . rawurlencode($imageName);
-        }
-    }
-
-}
-
-$initialSlots = [
-    'hero-photo' => '',
-    'kumayri-photo' => is_file(__DIR__ . DIRECTORY_SEPARATOR . 'Նկար2.jpg') ? rawurlencode('Նկար2.jpg') : '',
-    'vardanants-photo' => is_file(__DIR__ . DIRECTORY_SEPARATOR . 'Նկար3.jpg') ? rawurlencode('Նկար3.jpg') : '',
-];
-
-$slotLabels = [
-    'hero-photo' => 'Գլխավոր լուսանկար',
-];
-?>
 <!DOCTYPE html>
 <html lang="hy">
 <head>
@@ -48,8 +24,8 @@ $slotLabels = [
 
             <div class="newspaper-grid">
                 <button class="photo-slot hero-slot" type="button" data-slot="hero-photo" aria-label="Գլխավոր լուսանկարը ընտրելու կամ վերբեռնելու համար սեղմել">
-                    <img class="slot-image" src="<?= htmlspecialchars($initialSlots['hero-photo'], ENT_QUOTES, 'UTF-8') ?>" alt="Գյումրու գլխավոր լուսանկար" <?= $initialSlots['hero-photo'] === '' ? 'hidden' : '' ?>>
-                    <span class="slot-placeholder" <?= $initialSlots['hero-photo'] !== '' ? 'hidden' : '' ?>>Գլխավոր լուսանկարի տեղ<br>Սեղմեք՝ ընտրելու կամ վերբեռնելու համար</span>
+                    <img class="slot-image" src="" alt="Գյումրու գլխավոր լուսանկար" hidden>
+                    <span class="slot-placeholder">Գլխավոր լուսանկարի տեղ<br>Սեղմեք՝ ընտրելու կամ վերբեռնելու համար</span>
                 </button>
                 <h2 class="lead-headline">Բարի գալուստ Գյումրի՝ հայկական մշակույթի կենդանի ժառանգություն</h2>
 
@@ -64,7 +40,7 @@ $slotLabels = [
                         <p>Հրապարակը քաղաքի բնակիչների հանդիպման վայրն է։ Այստեղ կարելի է նստել շատրվանի մոտ, դիտել քաղաքի ճարտարապետությունը և զգալ Գյումրու հյուրընկալ մթնոլորտը։</p>
                     </article>
                     <div class="photo-frame article-photo">
-                        <img class="slot-image" src="<?= htmlspecialchars($initialSlots['vardanants-photo'], ENT_QUOTES, 'UTF-8') ?>" alt="Վարդանանց հրապարակի տեսարան">
+                        <img class="slot-image" src="%D5%86%D5%AF%D5%A1%D6%803.jpg" alt="Վարդանանց հրապարակի տեսարան">
                     </div>
                 </section>
 
@@ -95,7 +71,7 @@ $slotLabels = [
                         <p>Պատմական շենքերի պահպանությունն ու վերականգնումը կարևոր են, որպեսզի Գյումրու ճարտարապետական ժառանգությունը շարունակի ապրել և փոխանցվել հաջորդ սերունդներին։</p>
                     </article>
                     <div class="photo-frame article-photo right-photo">
-                        <img class="slot-image" src="<?= htmlspecialchars($initialSlots['kumayri-photo'], ENT_QUOTES, 'UTF-8') ?>" alt="Կումայրիի պատմական թաղամաս">
+                        <img class="slot-image" src="%D5%86%D5%AF%D5%A1%D6%802.jpg" alt="Կումայրիի պատմական թաղամաս">
                     </div>
                     <article class="story side-story aslamazyan-story">
                         <h3>ԱՍԼԱՄԱԶՅԱՆ ՔՈՒՅՐԵՐԻ ՊԱՏԿԵՐԱՍՐԱՀ</h3>
@@ -121,28 +97,36 @@ $slotLabels = [
         </div>
         <p class="dialog-help">Ընտրեք պատրաստի նկարը կամ վերբեռնեք նորը։</p>
         <div class="picker-gallery" id="pickerGallery">
-            <?php foreach ($galleryImages as $imageName => $imageUrl): ?>
-                <div class="picker-card" data-name="<?= htmlspecialchars($imageName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
-                    <button class="picker-image" type="button" data-image="<?= htmlspecialchars($imageUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" aria-label="Ընտրել <?= htmlspecialchars($imageName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?> նկարը">
-                        <img src="<?= htmlspecialchars($imageUrl, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" alt="">
-                        <span><?= htmlspecialchars($imageName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></span>
-                    </button>
-                    <button class="delete-image" type="button" data-name="<?= htmlspecialchars($imageName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>" aria-label="Ջնջել <?= htmlspecialchars($imageName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?> նկարը">Ջնջել</button>
-                </div>
-            <?php endforeach; ?>
-            <p class="empty-picker" <?= $galleryImages !== [] ? 'hidden' : '' ?>>Պատկերասրահում նկարներ չկան։ Ընտրեք ֆայլ՝ նորը վերբեռնելու համար։</p>
+            <div class="picker-card" data-name="Նկար1.jpg">
+                <button class="picker-image" type="button" data-image="%D5%86%D5%AF%D5%A1%D6%801.jpg" aria-label="Ընտրել Նկար1.jpg նկարը">
+                    <img src="%D5%86%D5%AF%D5%A1%D6%801.jpg" alt="">
+                    <span>Նկար1.jpg</span>
+                </button>
+            </div>
+            <div class="picker-card" data-name="Նկար2.jpg">
+                <button class="picker-image" type="button" data-image="%D5%86%D5%AF%D5%A1%D6%802.jpg" aria-label="Ընտրել Նկար2.jpg նկարը">
+                    <img src="%D5%86%D5%AF%D5%A1%D6%802.jpg" alt="">
+                    <span>Նկար2.jpg</span>
+                </button>
+            </div>
+            <div class="picker-card" data-name="Նկար3.jpg">
+                <button class="picker-image" type="button" data-image="%D5%86%D5%AF%D5%A1%D6%803.jpg" aria-label="Ընտրել Նկար3.jpg նկարը">
+                    <img src="%D5%86%D5%AF%D5%A1%D6%803.jpg" alt="">
+                    <span>Նկար3.jpg</span>
+                </button>
+            </div>
+            <p class="empty-picker" hidden>Պատկերասրահում նկարներ չկան։ Ընտրեք ֆայլ՝ նորը վերբեռնելու համար։</p>
         </div>
-        <form id="uploadForm" action="upload.php" method="post" enctype="multipart/form-data">
-            <input type="hidden" name="slot" id="uploadSlot" value="hero-photo">
+        <div id="uploadSection">
             <label class="upload-label" for="imageInput">Ընտրել նոր նկար</label>
             <input type="file" id="imageInput" name="fileToUpload" accept="image/jpeg,image/png,image/gif,image/webp">
             <p class="upload-status" id="uploadStatus" role="status"></p>
-        </form>
+        </div>
     </dialog>
 
     <dialog class="save-dialog" id="saveDialog" aria-labelledby="saveDialogTitle">
         <h2 id="saveDialogTitle">Ուզո՞ւմ եք պահպանել այդ նկարը</h2>
-        <p>«Այո» ընտրելուց հետո կբացվի հեռախոսի համօգտագործման ցանկը․ ընտրեք «Գալերիա» կամ «Պահպանել պատկերներում»։ Նկարը նաև կմնա կայքի պատկերասրահում։</p>
+        <p>«Այո» ընտրելուց հետո նկարը կներբեռնվի ձեր սարքում (կամ կբացվի համօգտագործման ցանկը)։</p>
         <p class="save-status" id="saveStatus" role="status" aria-live="polite"></p>
         <div class="save-actions">
             <button type="button" class="save-yes" id="saveYes">Այո</button>
@@ -156,13 +140,13 @@ $slotLabels = [
         const paperSaveButton = document.getElementById('paperSaveButton');
         const paperSaveStatus = document.getElementById('paperSaveStatus');
         const imageInput = document.getElementById('imageInput');
-        const uploadForm = document.getElementById('uploadForm');
-        const uploadSlot = document.getElementById('uploadSlot');
         const uploadStatus = document.getElementById('uploadStatus');
         const dialogTitle = document.getElementById('dialogTitle');
         const emptyPicker = document.querySelector('.empty-picker');
         const saveStatus = document.getElementById('saveStatus');
-        const slotLabels = <?= json_encode($slotLabels, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?>;
+        const slotLabels = {
+            'hero-photo': 'Գլխավոր լուսանկար',
+        };
         let activeSlot = 'hero-photo';
         let pendingImage = null;
         let saveButtonTimer = null;
@@ -188,20 +172,6 @@ $slotLabels = [
             });
         }
 
-        async function uploadPaperCapture(blob) {
-            const formData = new FormData();
-            formData.append('fileToUpload', blob, 'The-Living-Memory.png');
-            formData.append('slot', 'hero-photo');
-            const response = await fetch(uploadForm.action, {
-                method: 'POST',
-                body: formData,
-                headers: { Accept: 'application/json' },
-            });
-            const result = await response.json();
-            if (!response.ok || !result.success) throw new Error(result.message || 'Թերթը պատկերասրահում պահպանել չհաջողվեց։');
-            addSavedImage(result.name, result.url);
-        }
-
         async function savePaperToDevice(blob) {
             const fileName = `The-Living-Memory-${new Date().toISOString().slice(0, 10)}.png`;
             const file = new File([blob], fileName, { type: 'image/png' });
@@ -220,7 +190,7 @@ $slotLabels = [
                     await navigator.share({
                         files: [file],
                         title: 'The Living Memory',
-                        text: 'Պահպանել նկարը հեռախոսի պատկերասրահում',
+                        text: 'Պահպանել նկարը սարքի պատկերասրահում',
                     });
                     return 'shared';
                 } catch (error) {
@@ -276,7 +246,7 @@ $slotLabels = [
                 if (pendingImage) {
                     paperSaveButton.dataset.imageReady = 'true';
                     paperSaveButton.hidden = false;
-                    paperSaveStatus.textContent = 'Նկարը տեղադրված է․ սեղմեք «Պահպանել»՝ այն հաստատելու համար։';
+                    paperSaveStatus.textContent = 'Նկարը տեղադրված է․ սեղմեք «Պահպանել»՝ այն ներբեռնելու համար։';
                 }
             }, 1000);
         }
@@ -289,8 +259,7 @@ $slotLabels = [
                 delete paperSaveButton.dataset.imageReady;
                 paperSaveStatus.textContent = '';
                 activeSlot = slot.dataset.slot;
-                uploadSlot.value = activeSlot;
-                dialogTitle.textContent = `Տեղադրեք նկար․ ${slotLabels[activeSlot]}`;
+                dialogTitle.textContent = `Տեղադրեք նկար․ ${slotLabels[activeSlot] || activeSlot}`;
                 uploadStatus.textContent = '';
                 imageInput.value = '';
                 const isPhoneLayout = window.matchMedia('(max-width: 680px), (pointer: coarse)').matches;
@@ -314,35 +283,7 @@ $slotLabels = [
             });
         });
 
-        async function deleteSavedImage(name, button) {
-            button.disabled = true;
-            try {
-                const formData = new FormData();
-                formData.append('action', 'delete');
-                formData.append('name', name);
-                const response = await fetch('upload.php', {
-                    method: 'POST',
-                    body: formData,
-                    headers: { Accept: 'application/json' }
-                });
-                const result = await response.json();
-                if (!response.ok || !result.success) throw new Error(result.message || 'Նկարը չհաջողվեց ջնջել։');
-
-                document.querySelector(`.picker-card[data-name="${CSS.escape(name)}"]`)?.remove();
-                const heroImage = document.querySelector('[data-slot="hero-photo"] .slot-image');
-                if (heroImage.getAttribute('src') === result.url) {
-                    heroImage.removeAttribute('src');
-                    heroImage.hidden = true;
-                    document.querySelector('.slot-placeholder').hidden = false;
-                }
-                emptyPicker.hidden = document.querySelectorAll('.picker-card').length !== 0;
-            } catch (error) {
-                uploadStatus.textContent = error.message;
-                button.disabled = false;
-            }
-        }
-
-        function addSavedImage(name, url) {
+        function addSessionImage(name, url) {
             const card = document.createElement('div');
             card.className = 'picker-card';
             card.dataset.name = name;
@@ -359,47 +300,20 @@ $slotLabels = [
                 queueImageForSave({ type: 'saved', url, name });
             });
 
-            const deleteButton = document.createElement('button');
-            deleteButton.type = 'button';
-            deleteButton.className = 'delete-image';
-            deleteButton.dataset.name = name;
-            deleteButton.textContent = 'Ջնջել';
-            deleteButton.setAttribute('aria-label', `Ջնջել ${name} նկարը`);
-            deleteButton.addEventListener('click', () => deleteSavedImage(name, deleteButton));
-
-            card.append(selectButton, deleteButton);
+            card.append(selectButton);
             document.getElementById('pickerGallery').append(card);
-            emptyPicker.hidden = true;
+            if (emptyPicker) emptyPicker.hidden = true;
         }
-
-        document.querySelectorAll('.delete-image').forEach((button) => {
-            button.addEventListener('click', () => deleteSavedImage(button.dataset.name, button));
-        });
 
         imageInput.addEventListener('cancel', () => imageDialog.close());
-
-        async function uploadSelectedImage(file) {
-            if (!file) throw new Error('Նկար ընտրված չէ։');
-            uploadStatus.textContent = `${file.name} — վերբեռնվում է…`;
-
-            const response = await fetch(uploadForm.action, {
-                method: 'POST',
-                body: new FormData(uploadForm),
-                headers: { Accept: 'application/json' }
-            });
-            const result = await response.json();
-            if (!response.ok || !result.success) throw new Error(result.message || 'Վերբեռնումը չհաջողվեց։');
-
-            putImageInSlot(activeSlot, result.url);
-            addSavedImage(result.name, result.url);
-            return result;
-        }
 
         imageInput.addEventListener('change', () => {
             const file = imageInput.files[0];
             if (!file) return;
 
             const previewUrl = URL.createObjectURL(file);
+            addSessionImage(file.name, previewUrl);
+            uploadStatus.textContent = `${file.name} — պատրաստ է։`;
             queueImageForSave({ type: 'file', file, name: file.name, url: previewUrl, previewUrl });
         });
 
@@ -408,16 +322,11 @@ $slotLabels = [
             const noButton = document.getElementById('saveNo');
             yesButton.disabled = true;
             noButton.disabled = true;
-            saveStatus.textContent = 'Նկարը պատրաստվում է հեռախոսի պատկերասրահին ուղարկելու համար…';
+            saveStatus.textContent = 'Նկարը պատրաստվում է պահպանելու համար…';
 
             try {
                 const paperImage = await (preparedPaperCapture || capturePaperAsPng()) || await capturePaperAsPng();
-                const deviceSave = savePaperToDevice(paperImage);
-                const saveTasks = [uploadPaperCapture(paperImage)];
-                if (pendingImage?.type === 'file') {
-                    saveTasks.push(uploadSelectedImage(pendingImage.file));
-                }
-                const [deviceSaveResult] = await Promise.all([deviceSave, ...saveTasks]);
+                const deviceSaveResult = await savePaperToDevice(paperImage);
                 pendingImage = null;
                 preparedPaperCapture = null;
                 delete paperSaveButton.dataset.imageReady;
@@ -430,10 +339,10 @@ $slotLabels = [
                 }
                 saveDialog.close();
                 paperSaveStatus.textContent = deviceSaveResult === 'cancelled'
-                    ? 'Հեռախոսի պատկերասրահ ուղարկումը չեղարկվեց․ նկարը պահպանված է կայքի պատկերասրահում։'
+                    ? 'Պահպանումը չեղարկվեց։'
                     : deviceSaveResult === 'downloaded'
-                        ? 'Նկարը ներբեռնվեց․ հեռախոսում այն կարող եք տեղափոխել «Գալերիա»։'
-                        : 'Նկարը փոխանցվեց հեռախոսի ընտրված հավելվածին։';
+                        ? 'Նկարը ներբեռնվեց ձեր սարքում։'
+                        : 'Նկարը փոխանցվեց ընտրված հավելվածին։';
             } catch (error) {
                 saveStatus.textContent = error.message;
             } finally {
@@ -450,7 +359,6 @@ $slotLabels = [
             paperSaveStatus.textContent = '';
             saveDialog.close();
         });
-
     </script>
 </body>
 </html>
