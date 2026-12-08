@@ -8,10 +8,12 @@
 
 html {
     background: #000;
+    min-height: 100%;
 }
 
 body {
     margin: 0;
+    min-height: 100%;
     background: #000;
     color: #171615;
     font-family: Georgia, "Times New Roman", "Sylfaen", serif;
@@ -28,7 +30,8 @@ button {
 
 .page-stage {
     width: 100%;
-    padding: 8px 0 16px;
+    padding: 0;
+    background: #000;
 }
 
 #a4-paper {
@@ -37,12 +40,13 @@ button {
     display: flex;
     flex-direction: column;
     width: min(210mm, 100%);
+    height: auto;
     aspect-ratio: 210 / 297;
     margin: 0 auto;
-    padding: 1.35% clamp(7px, 2.1vw, 17px) 3%;
+    padding: 1.35% clamp(7px, 2.1vw, 17px) 2.5%;
     overflow: hidden;
     background: #f7f3e9;
-    box-shadow: 0 8px 34px #2223;
+    box-shadow: none;
     font-family: Georgia, "Times New Roman", "Sylfaen", serif;
 }
 
@@ -370,38 +374,42 @@ button {
 
 @media (min-width: 521px) and (max-width: 980px) {
     #a4-paper {
-        width: min(210mm, 100vw, calc(70.707vh - 10px));
+        width: min(210mm, 100vw);
+        height: auto;
+        aspect-ratio: 210 / 297;
     }
 }
 
 @media (max-width: 768px) {
-
     html,
     body {
         width: 100%;
-        min-height: 100vh;
-        min-height: 100dvh;
+        min-height: 100%;
         background: #000;
     }
 
     .page-stage {
         width: 100%;
-        padding: 8px 0 12px;
+        min-height: 100dvh;
+        padding: 0;
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: center;
         background: #000;
     }
 
     #a4-paper {
-        width: min(210mm, 100vw, 70.707dvh);
+        width: min(100vw, calc(100dvh * 210 / 297));
         height: auto;
-        margin: 0;
+        aspect-ratio: 210 / 297;
+        margin: auto;
+        padding: 1.35% 2.1vw 2.5%;
         box-shadow: none;
+        zoom: 1.3;
     }
 
     #a4-paper .newspaper-grid {
-        flex: 1 0 auto;
+        flex: 1;
         grid-template-rows: auto auto minmax(0, 1fr);
     }
 }
@@ -410,7 +418,7 @@ button {
     display: block;
     width: max-content;
     min-width: 150px;
-    margin: 0 auto 8px;
+    margin: 8px auto;
     border: 0;
     border-radius: 999px;
     padding: 13px 28px;
@@ -443,7 +451,6 @@ button {
 }
 
 @media print {
-
     html,
     body {
         width: 210mm;
@@ -484,6 +491,7 @@ button {
         margin: 0;
         padding: 4mm 4mm 6mm;
         box-shadow: none;
+        zoom: 1;
     }
 
     .story p {
