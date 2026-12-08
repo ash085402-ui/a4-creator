@@ -62,7 +62,7 @@ button { cursor: pointer; }
 .article-photo { height: 17cqw; margin-top: .9cqw; }
 .vardanants-column .photo-frame.article-photo {
     position: relative;
-    top: -12px;
+    top: -10px;
     margin-bottom: 14px;
     transform: none;
 }
