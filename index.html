@@ -142,6 +142,7 @@
         const imageInput = document.getElementById('imageInput');
         const uploadStatus = document.getElementById('uploadStatus');
         const dialogTitle = document.getElementById('dialogTitle');
+        const pickerGallery = document.getElementById('pickerGallery');
         const emptyPicker = document.querySelector('.empty-picker');
         const saveStatus = document.getElementById('saveStatus');
         const slotLabels = {
@@ -152,6 +153,58 @@
         let saveButtonTimer = null;
         let previewObjectUrl = null;
         let preparedPaperCapture = null;
+
+        function refreshEmptyPickerState() {
+            if (!emptyPicker || !pickerGallery) return;
+            emptyPicker.hidden = pickerGallery.querySelectorAll('.picker-card').length !== 0;
+        }
+
+        function clearSlotIfUsingUrl(targetUrl) {
+            if (!targetUrl) return;
+            document.querySelectorAll('.photo-slot').forEach((slot) => {
+                const img = slot.querySelector('.slot-image');
+                const placeholder = slot.querySelector('.slot-placeholder');
+                if (img && img.getAttribute('src') === targetUrl) {
+                    img.removeAttribute('src');
+                    img.hidden = true;
+                    if (placeholder) placeholder.hidden = false;
+                }
+            });
+        }
+
+        function attachCardActions(card, name, url) {
+            const selectButton = card.querySelector('.picker-image');
+            if (selectButton) {
+                selectButton.addEventListener('click', () => {
+                    queueImageForSave({ type: 'saved', url: selectButton.dataset.image || url, name });
+                });
+            }
+
+            let deleteButton = card.querySelector('.delete-image');
+            if (!deleteButton) {
+                deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'delete-image';
+                deleteButton.textContent = 'Ջնջել';
+                card.append(deleteButton);
+            }
+            deleteButton.dataset.name = name;
+            deleteButton.setAttribute('aria-label', `Ջնջել ${name} նկարը`);
+            deleteButton.addEventListener('click', (event) => {
+                event.stopPropagation();
+                if (pendingImage && pendingImage.url === url) {
+                    pendingImage = null;
+                    preparedPaperCapture = null;
+                    delete paperSaveButton.dataset.imageReady;
+                    paperSaveButton.hidden = true;
+                    clearTimeout(saveButtonTimer);
+                    paperSaveStatus.textContent = '';
+                }
+                clearSlotIfUsingUrl(url);
+                card.remove();
+                refreshEmptyPickerState();
+            });
+        }
 
         async function capturePaperAsPng() {
             if (typeof window.html2canvas !== 'function') {
@@ -262,13 +315,7 @@
                 dialogTitle.textContent = `Տեղադրեք նկար․ ${slotLabels[activeSlot] || activeSlot}`;
                 uploadStatus.textContent = '';
                 imageInput.value = '';
-                const isPhoneLayout = window.matchMedia('(max-width: 680px), (pointer: coarse)').matches;
-                if (isPhoneLayout) {
-                    imageDialog.showModal();
-                } else {
-                    imageDialog.showModal();
-                    imageInput.click();
-                }
+                imageDialog.showModal();
             });
         });
 
@@ -277,11 +324,13 @@
             if (event.target === imageDialog) imageDialog.close();
         });
 
-        document.querySelectorAll('.picker-image').forEach((choice) => {
-            choice.addEventListener('click', () => {
-                queueImageForSave({ type: 'saved', url: choice.dataset.image, name: choice.querySelector('span').textContent });
-            });
+        document.querySelectorAll('.picker-card').forEach((card) => {
+            const btn = card.querySelector('.picker-image');
+            const name = card.dataset.name || btn?.querySelector('span')?.textContent || 'Նկար';
+            const url = btn?.dataset.image || '';
+            attachCardActions(card, name, url);
         });
+        refreshEmptyPickerState();
 
         function addSessionImage(name, url) {
             const card = document.createElement('div');
@@ -296,16 +345,12 @@
             selectButton.innerHTML = '<img alt=""><span></span>';
             selectButton.querySelector('img').src = url;
             selectButton.querySelector('span').textContent = name;
-            selectButton.addEventListener('click', () => {
-                queueImageForSave({ type: 'saved', url, name });
-            });
 
             card.append(selectButton);
-            document.getElementById('pickerGallery').append(card);
-            if (emptyPicker) emptyPicker.hidden = true;
+            pickerGallery.append(card);
+            attachCardActions(card, name, url);
+            refreshEmptyPickerState();
         }
-
-        imageInput.addEventListener('cancel', () => imageDialog.close());
 
         imageInput.addEventListener('change', () => {
             const file = imageInput.files[0];
